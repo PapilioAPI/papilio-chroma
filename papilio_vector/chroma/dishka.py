@@ -30,7 +30,8 @@ class CollectionProvider(Provider):
     def __init__(self, store: Chroma, /, *collections: type[Collection]) -> None:
         super().__init__(scope=Scope.APP)
         for collection in collections:
-            self.provide(_opener(store, collection), provides=collection)
+            opener = _opener(store, collection)
+            self.provide(opener, provides=collection)
 
 
 class AsyncCollectionProvider(Provider):
@@ -39,4 +40,5 @@ class AsyncCollectionProvider(Provider):
     ) -> None:
         super().__init__(scope=Scope.APP)
         for collection in collections:
-            self.provide(_async_opener(store, collection), provides=collection)
+            opener = _async_opener(store, collection)
+            self.provide(opener, provides=collection)

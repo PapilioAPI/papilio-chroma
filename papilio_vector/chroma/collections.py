@@ -32,11 +32,10 @@ def hnsw(*, space: Space, config: HnswIndexConfig | None = None) -> Schema:
 
 def _schema(collection: type[CollectionDecl]) -> Schema | None:
     original = collection.index_schema
-    schema = (
-        Schema.deserialize_from_json(original.serialize_to_json())
-        if original is not None
-        else None
-    )
+    schema = None
+    if original is not None:
+        serialized = original.serialize_to_json()
+        schema = Schema.deserialize_from_json(serialized)
     names: set[str] = set()
     for _, field in getmembers_static(collection):
         if not isinstance(field, (Str, Int, Float, Bool)):
@@ -46,7 +45,8 @@ def _schema(collection: type[CollectionDecl]) -> Schema | None:
         names.add(field.name)
         if schema is None:
             schema = Schema()
-        schema.create_index(config=field.index(), key=field.name)
+        index = field.index()
+        schema.create_index(config=index, key=field.name)
     return schema
 
 

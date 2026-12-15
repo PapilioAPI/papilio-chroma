@@ -46,7 +46,11 @@ def bounded_size(requested: int | None, maximum: int | None, /) -> int:
 
 def batches(records: Iterable[Record], size: int, /) -> Iterator[list[Record]]:
     source = iter(records)
-    while batch := list(islice(source, size)):
+    while True:
+        chunk_items = islice(source, size)
+        batch = list(chunk_items)
+        if not batch:
+            break
         yield batch
         del batch
 

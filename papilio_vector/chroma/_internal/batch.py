@@ -75,11 +75,15 @@ def pack(records: Record | Sequence[Record]) -> Columns:
         raise ValueError("A Chroma write batch must supply all embeddings or none")
     if images and len(images) != len(ids):
         raise ValueError("A Chroma write batch must supply all images or none")
+    vectors = _vectors(embeddings)
+    present = _present(documents)
+    present_metadata = _present(metadatas)
+    present_uris = _present(uris)
     return Columns(
         ids=ids,
-        embeddings=_vectors(embeddings),
-        documents=_present(documents),
-        metadatas=_present(metadatas),
-        uris=_present(uris),
+        embeddings=vectors,
+        documents=present,
+        metadatas=present_metadata,
+        uris=present_uris,
         images=images or None,
     )

@@ -64,10 +64,9 @@ class AsyncCollection(CollectionDecl):
         embedding_function: EmbeddingFunction[Embeddable] | None = None,
         data_loader: DataLoader[Loadable] | None = None,
     ) -> Self:
+        declared = cls.declared_name()
         native = await store.native.get_collection(
-            cls.declared_name(),
-            embedding_function=embedding_function,
-            data_loader=data_loader,
+            declared, embedding_function=embedding_function, data_loader=data_loader
         )
         return cls(native, batch_limit=store.get_max_batch_size)
 
@@ -166,7 +165,9 @@ class AsyncCollection(CollectionDecl):
         """Keep the input order, repeated IDs and missing positions."""
         if not ids:
             return []
-        records = await self.get(list(dict.fromkeys(ids)), include=include)
+        unique = dict.fromkeys(ids)
+        unique_list = list(unique)
+        records = await self.get(unique_list, include=include)
         return align(ids, records)
 
     async def count(self, *, read_level: ReadLevel = ReadLevel.INDEX_AND_WAL) -> int:
