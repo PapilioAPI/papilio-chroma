@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="540" alt="Papilio Chroma">
+    <img src="assets/banner-light.svg" width="1120" alt="Papilio Chroma">
   </picture>
   <h1>Papilio Chroma</h1>
 </div>
@@ -12,9 +12,9 @@ Use typed records, grouped query results and ingestion reports with Chroma colle
 
 Choose a synchronous or asynchronous client. Store IDs alongside embeddings and use collection filters to narrow queries.
 
-## Install from source
+## Install from a checkout
 
-Development build • Python >=3.11. Run in a virtual environment from the repository root.
+Python >=3.11 · Run from the repository root in a virtual environment.
 
 ```sh
 python -m pip install .
@@ -38,5 +38,9 @@ Example installation
 ```sh
 python -m pip install ".[dishka]"
 ```
+
+## Related packages
+
+[`papilio-qdrant`](https://github.com/PapilioAPI/papilio-qdrant) · [`papilio-ts`](https://github.com/PapilioAPI/papilio-ts) · [All Papilio packages](https://github.com/PapilioAPI/papilio#explore-the-ecosystem)
 
 [Usage and configuration](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-chroma/issues)
