@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "papilio-chroma"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Collections, record operations and vector queries for Chroma"
 readme = "README.md"
 requires-python = ">=3.11"
